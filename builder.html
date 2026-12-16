@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>單字試題轉檔與題庫工作台｜無障礙單字學習系統</title>
+  <style>
+    :root {
+      --bg-page: #f4f7f5;
+      --bg-card: #ffffff;
+      --bg-soft: #eef4f1;
+      --bg-warn: #fff8e7;
+      --text-main: #1b2824;
+      --text-muted: #4b5d56;
+      --primary: #1e6f5c;
+      --primary-hover: #155344;
+      --accent: #2b59c3;
+      --accent-hover: #1e4296;
+      --danger: #b42318;
+      --success: #166534;
+      --border: #cbd8d2;
+      --radius: 14px;
+      --btn-min-h: 52px;
+      --gap: 14px;
+      --font-scale: 1;
+      --shadow: 0 4px 16px rgba(27, 40, 36, 0.06);
+    }
+
+    body.large-font {
+      --font-scale: 1.22;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.6;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header.topbar {
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: calc(19px * var(--font-scale));
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    button, .btn-link {
+      min-height: var(--btn-min-h);
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.08s ease;
+    }
+
+    button:active, .btn-link:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover {
+      background: #dce8e2;
+    }
+
+    .btn-danger {
+      background: #fff1f0;
+      color: var(--danger);
+      border-color: #f3b8b4;
+    }
+    .btn-danger:hover {
+      background: #ffe2df;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: calc(20px * var(--font-scale));
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hint {
+      color: var(--text-muted);
+      font-size: calc(14px * var(--font-scale));
+      margin: 6px 0 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--gap);
+    }
+
+    @media (min-width: 820px) {
+      .grid-2 {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      font-family: inherit;
+      font-size: calc(15px * var(--font-scale));
+      color: var(--text-main);
+      background: #fff;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 111, 92, 0.16);
+    }
+
+    textarea.exam-input {
+      min-height: 230px;
+      resize: vertical;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--gap);
+      margin-top: 14px;
+      align-items: center;
+    }
+
+    .status-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      border-left: 5px solid var(--primary);
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    .status-banner.error {
+      background: #fff2f0;
+      border-left-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .status-banner.success {
+      background: #ecfdf3;
+      border-left-color: var(--success);
+      color: var(--success);
+    }
+
+    .share-box {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .share-url-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .share-url-row input {
+      flex: 1 1 280px;
+      min-height: var(--btn-min-h);
+      background: #fff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    td input, td textarea {
+      min-height: 44px;
+      padding: 8px 10px;
+      font-size: calc(14px * var(--font-scale));
+    }
+
+    td textarea {
+      min-height: 58px;
+    }
+
+    .units-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--gap);
+      margin-top: 12px;
+    }
+
+    .unit-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .unit-title {
+      font-weight: 700;
+      font-size: calc(17px * var(--font-scale));
+      color: var(--text-main);
+    }
+
+    .unit-meta {
+      color: var(--text-muted);
+      font-size: calc(13px * var(--font-scale));
+    }
+
+    .unit-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .unit-btns button, .unit-btns a {
+      min-height: 48px;
+      padding: 8px 12px;
+      font-size: calc(14px * var(--font-scale));
+      flex: 1 1 auto;
+    }
+
+    .split-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-soft);
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+    }
+
+    .split-control select {
+      width: auto;
+      min-height: 42px;
+      padding: 6px 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>🛠️ 試題轉檔與題庫工作台</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" id="fontToggleBtn" class="btn-secondary">🔠 字體：標準</button>
+        <a href="index.html" class="btn-link btn-accent">🎯 前往練習／測驗系統</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>📝 步驟一：貼上歷屆試題或單字清單</h2>
+      <p class="hint">
+        可貼上含題號、頁首頁尾、選項或解答（如 <code>1.A 2.C</code> 或 <code>答案：B</code>）的考卷文字；系統會自動過濾雜訊、還原空格例句，並擷取核心單字。也可直接輸入單字（每行一筆，支援 <code>word | 中文 | 例句</code>）。
+      </p>
+
+      <div class="grid-2">
+        <div>
+          <label for="unitTitleInput">單元名稱</label>
+          <input type="text" id="unitTitleInput" value="114統測字彙練習-1" placeholder="例如：113學測字彙-第1回" />
+        </div>
+        <div>
+          <label for="splitSizeSelect">超過上限時自動拆分成小單元</label>
+          <div class="split-control">
+            <span>每單元上限：</span>
+            <select id="splitSizeSelect">
+              <option value="0">不拆分（保留單一單元）</option>
+              <option value="15" selected>15 字自動拆分</option>
+              <option value="20">20 字自動拆分</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <label for="rawExamInput">考卷或單字原始文字</label>
+        <textarea id="rawExamInput" class="exam-input" placeholder="範例：
+第 1 頁 / 共 4 頁
+1. The manager decided to ______ the project because of budget limits.
+(A) abandon (B) celebrate (C) borrow (D) decorate
+2. Good sleep can ______ your memory and health.
+(A) confuse (B) improve (C) complain (D) destroy
+解答：1. A  2. B"></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="button" id="extractBtn" class="btn-primary">🔍 智慧擷取單字與還原例句</button>
+        <button type="button" id="autoFillBtn" class="btn-accent">✨ 一鍵自動補齊中文與例句</button>
+        <button type="button" id="sampleExamBtn" class="btn-secondary">📄 填入示範考卷</button>
+        <button type="button" id="clearInputBtn" class="btn-secondary">🧹 清空輸入</button>
+      </div>
+
+      <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>✏️ 步驟二：確認與微調單字列表（共 <span id="wordCountLabel">0</span> 字）</h2>
+      <p class="hint">可直接修改單字、繁體中文解釋或英文例句；完成後可一鍵直送學生練習、產生分享連結，或儲存至本機題庫。</p>
+
+      <div class="action-row">
+        <button type="button" id="addRowBtn" class="btn-secondary">➕ 新增一筆單字</button>
+        <button type="button" id="saveAndLaunchBtn" class="btn-primary">🚀 直接開始練習</button>
+        <button type="button" id="saveUnitBtn" class="btn-secondary">💾 儲存至本機題庫</button>
+        <button type="button" id="exportJsonBtn" class="btn-secondary">📤 匯出 JSON</button>
+        <label class="btn-secondary btn-link" for="importJsonFile" style="cursor:pointer;">
+          📥 匯入 JSON
+          <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;" />
+        </label>
+      </div>
+
+      <div id="shareSection" class="share-box" style="display:none;">
+        <label for="shareUrlBox">🔗 專屬練習連結（已壓縮，適合傳送至 LINE 或 Google Classroom）</label>
+        <div class="share-url-row">
+          <input type="text" id="shareUrlBox" readonly aria-label="專屬練習連結" />
+          <button type="button" id="copyShareBtn" class="btn-accent">📋 一鍵複製連結</button>
+        </div>
+        <p class="hint" id="shareHint" style="margin-bottom:0;">若裝置未自動複製，網址已反白，請長按或按 Ctrl+C / Cmd+C 複製。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:54px;">#</th>
+              <th style="width:20%;">英文單字</th>
+              <th style="width:28%;">繁體中文解釋</th>
+              <th>英文例句</th>
+              <th style="width:84px;">刪除</th>
+            </tr>
+          </thead>
+          <tbody id="wordsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📚 本機已儲存單元（共用儲存空間）</h2>
+      <p class="hint">資料儲存在此瀏覽器的 <code>vocab_platform_units_v1</code>，下次開啟 <code>builder.html</code> 或 <code>index.html</code> 自動保留。</p>
+      <div id="savedUnitsList" class="units-list"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "vocab_platform_units_v1";
+
+    const STOPWORDS = new Set([
+      "the", "and", "for", "are", "but", "not", "you", "all", "can", "had",
+      "her", "was", "one", "our", "out", "day", "get", "has", "him", "his",
+      "how", "man", "new", "now", "old", "see", "two", "way", "who", "boy",
+      "did", "its", "let", "put", "say", "she", "too", "use", "with", "have",
+      "this", "will", "your", "from", "they", "been", "have", "were", "said",
+      "each", "which", "their", "time", "if", "up", "about", "into", "than",
+      "them", "some", "could", "other", "then", "there", "these", "so", "when",
+      "who", "oil", "no", "make", "like", "just", "over", "such", "take",
+      "only", "year", "come", "show", "every", "good", "me", "give", "under",
+      "name", "very", "through", "just", "form", "sentence", "great", "think",
+      "help", "low", "line", "differ", "turn", "cause", "much", "mean",
+      "before", "move", "right", "same", "tell", "does", "set", "three",
+      "want", "air", "well", "also", "play", "small", "end", "home", "read",
+      "hand", "port", "large", "spell", "add", "even", "land", "here", "must",
+      "big", "high", "such", "follow", "act", "why", "ask", "men", "change",
+      "went", "light", "kind", "off", "need", "house", "picture", "try", "us",
+      "again", "animal", "point", "mother", "world", "near", "build", "self",
+      "earth", "father", "head", "stand", "own", "page", "should", "country",
+      "found", "answer", "school", "grow", "study", "still", "learn", "plant",
+      "cover", "food", "sun", "four", "between", "state", "keep", "eye",
+      "never", "last", "let", "thought", "city", "tree", "cross", "farm
