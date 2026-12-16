@@ -1,68 +1,59 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>單字試題轉檔與題庫工作台｜無障礙單字學習系統</title>
+  <title>單字題庫工作台｜無障礙單字學習系統</title>
   <style>
     :root {
-      --bg-page: #f4f7f5;
-      --bg-card: #ffffff;
-      --bg-soft: #eef4f1;
-      --bg-warn: #fff8e7;
-      --text-main: #1b2824;
-      --text-muted: #4b5d56;
-      --primary: #1e6f5c;
-      --primary-hover: #155344;
-      --accent: #2b59c3;
-      --accent-hover: #1e4296;
-      --danger: #b42318;
-      --success: #166534;
-      --border: #cbd8d2;
+      --bg-page: #F6F7F2;
+      --bg-card: #FFFFFF;
+      --bg-sub: #EEF1E8;
+      --text-main: #1E2421;
+      --text-muted: #526059;
+      --primary: #2B6CB0;
+      --primary-hover: #21538A;
+      --accent: #2F855A;
+      --accent-hover: #256B47;
+      --warn: #C05621;
+      --danger: #C53030;
+      --border: #CBD5CE;
+      --focus-ring: #D69E2E;
       --radius: 14px;
-      --btn-min-h: 52px;
-      --gap: 14px;
-      --font-scale: 1;
-      --shadow: 0 4px 16px rgba(27, 40, 36, 0.06);
+      --base-font: 17px;
     }
 
-    body.large-font {
-      --font-scale: 1.22;
+    body.large-text {
+      --base-font: 21px;
     }
 
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
-      font-size: calc(16px * var(--font-scale));
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      font-size: var(--base-font);
       line-height: 1.6;
-      color: var(--text-main);
       background-color: var(--bg-page);
-      padding-bottom: 48px;
+      color: var(--text-main);
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    header.topbar {
-      background: var(--bg-card);
-      border-bottom: 2px solid var(--border);
+    header {
+      background: #1F3A52;
+      color: #FFFFFF;
+      padding: 16px 20px;
       position: sticky;
       top: 0;
-      z-index: 20;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
 
-    .topbar-inner {
+    .header-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -70,419 +61,1235 @@
       gap: 12px;
     }
 
-    .brand {
+    .brand-title {
+      font-size: 1.25em;
+      font-weight: 800;
+      letter-spacing: 0.5px;
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
-      font-size: calc(19px * var(--font-scale));
-      color: var(--primary);
     }
 
-    .nav-actions {
+    .header-actions {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: 12px;
-    }
-
-    button, .btn-link {
-      min-height: var(--btn-min-h);
-      padding: 10px 18px;
-      border-radius: 12px;
-      border: 2px solid transparent;
-      font-size: calc(15px * var(--font-scale));
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      transition: background-color 0.15s ease, transform 0.08s ease;
     }
 
-    button:active, .btn-link:active {
-      transform: scale(0.99);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
-    }
-    .btn-accent:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-secondary {
-      background: var(--bg-soft);
-      color: var(--text-main);
-      border-color: var(--border);
-    }
-    .btn-secondary:hover {
-      background: #dce8e2;
-    }
-
-    .btn-danger {
-      background: #fff1f0;
-      color: var(--danger);
-      border-color: #f3b8b4;
-    }
-    .btn-danger:hover {
-      background: #ffe2df;
+    main {
+      max-width: 1120px;
+      margin: 24px auto 64px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
     }
 
     .card {
       background: var(--bg-card);
-      border: 1.5px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
-      margin-top: 18px;
-      box-shadow: var(--shadow);
+      padding: 22px;
+      box-shadow: 0 4px 12px rgba(30, 36, 33, 0.04);
     }
 
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: calc(20px * var(--font-scale));
-      color: var(--primary);
+    .card-header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--bg-sub);
     }
 
-    .hint {
-      color: var(--text-muted);
-      font-size: calc(14px * var(--font-scale));
-      margin: 6px 0 14px;
+    .card-title {
+      margin: 0;
+      font-size: 1.2em;
+      font-weight: 800;
+      color: #1A365D;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--gap);
-    }
-
-    @media (min-width: 820px) {
-      .grid-2 {
-        grid-template-columns: 1.15fr 0.85fr;
-      }
+    .step-badge {
+      display: inline-block;
+      background: #2B6CB0;
+      color: #FFF;
+      font-size: 0.8em;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-right: 8px;
+      vertical-align: middle;
     }
 
     label {
       display: block;
       font-weight: 700;
       margin-bottom: 6px;
-    }
-
-    input[type="text"], textarea, select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 2px solid var(--border);
-      font-family: inherit;
-      font-size: calc(15px * var(--font-scale));
       color: var(--text-main);
-      background: #fff;
     }
 
-    input[type="text"]:focus, textarea:focus, select:focus {
-      outline: none;
+    .hint-text {
+      font-size: 0.9em;
+      color: var(--text-muted);
+      margin: 4px 0 12px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1em;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: var(--text-main);
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus,
+    button:focus-visible,
+    a.btn:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(30, 111, 92, 0.16);
     }
 
-    textarea.exam-input {
-      min-height: 230px;
+    textarea {
+      min-height: 165px;
       resize: vertical;
+      line-height: 1.55;
     }
 
-    .action-row {
+    .btn-group {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--gap);
+      gap: 12px;
       margin-top: 14px;
       align-items: center;
     }
 
-    .status-banner {
-      margin-top: 14px;
+    button,
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 1em;
+      font-weight: 700;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.08s, background-color 0.15s;
+      user-select: none;
+    }
+
+    button:active:not(:disabled),
+    a.btn:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-accent:hover:not(:disabled) { background: var(--accent-hover); }
+
+    .btn-warn {
+      background: var(--warn);
+      color: #FFFFFF;
+    }
+    .btn-warn:hover:not(:disabled) { background: #9C4221; }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--bg-sub); }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.35);
+      min-height: 48px;
+      padding: 8px 16px;
+    }
+    .btn-header:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .btn-danger-sm {
+      background: #FFF5F5;
+      color: var(--danger);
+      border-color: #FEB2B2;
+      min-height: 48px;
+      padding: 8px 14px;
+    }
+    .btn-danger-sm:hover { background: #FED7D7; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .extract-status {
+      margin-top: 12px;
       padding: 12px 16px;
       border-radius: 10px;
-      background: var(--bg-soft);
-      border-left: 5px solid var(--primary);
-      font-weight: 600;
+      font-weight: 700;
+      display: none;
+    }
+    .extract-status.ok {
+      background: #F0FFF4;
+      border: 2px solid #9AE6B4;
+      color: #22543D;
+    }
+    .extract-status.err {
+      background: #FFF5F5;
+      border: 2px solid #FEB2B2;
+      color: #742A2A;
+    }
+
+    .progress-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: #EBF8FF;
+      border: 2px solid #90CDF4;
+      border-radius: 10px;
       display: none;
     }
 
-    .status-banner.show {
-      display: block;
+    .progress-bar-wrap {
+      width: 100%;
+      height: 14px;
+      background: #CBD5E0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
     }
 
-    .status-banner.error {
-      background: #fff2f0;
-      border-left-color: var(--danger);
-      color: var(--danger);
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
     }
 
-    .status-banner.success {
-      background: #ecfdf3;
-      border-left-color: var(--success);
-      color: var(--success);
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 12px;
     }
 
-    .share-box {
-      background: var(--bg-soft);
-      border: 1.5px solid var(--border);
+    table.word-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table.word-table th {
+      background: var(--bg-sub);
+      text-align: left;
+      padding: 12px;
+      font-weight: 800;
+      border-bottom: 2px solid var(--border);
+    }
+
+    table.word-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    @media (max-width: 768px) {
+      table.word-table thead {
+        display: none;
+      }
+      table.word-table,
+      table.word-table tbody,
+      table.word-table tr,
+      table.word-table td {
+        display: block;
+        width: 100%;
+      }
+      table.word-table tr {
+        background: #FAFAF8;
+        border: 2px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 14px;
+      }
+      table.word-table td {
+        border: none;
+        padding: 6px 0;
+      }
+      table.word-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.85em;
+        font-weight: 700;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+      }
+    }
+
+    .share-panel {
+      background: #F0FFF4;
+      border: 2px solid #9AE6B4;
       border-radius: 12px;
-      padding: 14px;
-      margin-top: 14px;
+      padding: 16px;
+      margin-top: 16px;
+      display: none;
     }
 
     .share-url-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 8px;
+      gap: 12px;
+      margin-top: 10px;
     }
 
     .share-url-row input {
-      flex: 1 1 280px;
-      min-height: var(--btn-min-h);
-      background: #fff;
+      flex: 1 1 260px;
+      background: #FFFFFF;
+      font-family: monospace;
+      font-size: 0.9em;
     }
 
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 680px;
-      background: #fff;
-    }
-
-    th, td {
-      padding: 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: top;
-    }
-
-    th {
-      background: var(--bg-soft);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    td input, td textarea {
-      min-height: 44px;
-      padding: 8px 10px;
-      font-size: calc(14px * var(--font-scale));
-    }
-
-    td textarea {
-      min-height: 58px;
-    }
-
-    .units-list {
+    .unit-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: var(--gap);
-      margin-top: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
     }
 
     .unit-item {
-      border: 1.5px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
-      background: #fff;
+      padding: 16px;
+      background: #FAFAF8;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-    }
-
-    .unit-title {
-      font-weight: 700;
-      font-size: calc(17px * var(--font-scale));
-      color: var(--text-main);
+      gap: 12px;
     }
 
     .unit-meta {
+      font-size: 0.9em;
       color: var(--text-muted);
-      font-size: calc(13px * var(--font-scale));
     }
 
-    .unit-btns {
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1A202C;
+      color: #FFFFFF;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      z-index: 999;
+      max-width: 92vw;
+      text-align: center;
+      display: none;
+    }
+
+    .split-setting {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .unit-btns button, .unit-btns a {
-      min-height: 48px;
-      padding: 8px 12px;
-      font-size: calc(14px * var(--font-scale));
-      flex: 1 1 auto;
-    }
-
-    .split-control {
-      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--bg-soft);
-      padding: 6px 12px;
+      gap: 12px;
+      background: var(--bg-sub);
+      padding: 12px 16px;
       border-radius: 10px;
-      border: 1.5px solid var(--border);
+      margin-top: 12px;
     }
 
-    .split-control select {
+    .split-setting select {
       width: auto;
-      min-height: 42px;
-      padding: 6px 10px;
+      min-width: 150px;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span>🛠️ 試題轉檔與題庫工作台</span>
+  <header>
+    <div class="header-inner">
+      <div class="brand-title">
+        <span>🛠️ 單字題庫工作台</span>
       </div>
-      <div class="nav-actions">
-        <button type="button" id="fontToggleBtn" class="btn-secondary">🔠 字體：標準</button>
-        <a href="index.html" class="btn-link btn-accent">🎯 前往練習／測驗系統</a>
+      <div class="header-actions">
+        <button type="button" class="btn-header" id="btnToggleFont" aria-label="切換字體大小">
+          🔍 字體：標準
+        </button>
+        <a href="index.html" class="btn btn-header">
+          🎓 前往學生練習頁
+        </a>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="card">
-      <h2>📝 步驟一：貼上歷屆試題或單字清單</h2>
-      <p class="hint">
-        可貼上含題號、頁首頁尾、選項或解答（如 <code>1.A 2.C</code> 或 <code>答案：B</code>）的考卷文字；系統會自動過濾雜訊、還原空格例句，並擷取核心單字。也可直接輸入單字（每行一筆，支援 <code>word | 中文 | 例句</code>）。
-      </p>
+  <main>
+    <!-- 步驟一：考卷文字擷取 -->
+    <section class="card" aria-labelledby="sec1Title">
+      <div class="card-header">
+        <h2 class="card-title" id="sec1Title"><span class="step-badge">步驟 1</span>考卷文字智慧擷取</h2>
+        <button type="button" class="btn-outline" id="btnLoadSample">📋 載入範例考題測試</button>
+      </div>
 
       <div class="grid-2">
         <div>
-          <label for="unitTitleInput">單元名稱</label>
-          <input type="text" id="unitTitleInput" value="114統測字彙練習-1" placeholder="例如：113學測字彙-第1回" />
+          <label for="rawQuestions">貼上考題、單字表或英文文章</label>
+          <p class="hint-text">相容各種複製格式：<code>(A)</code> / <code>（A）</code> / <code>A.</code> 選擇題（有題號或無題號皆可）、中英對照單字表、或直接貼上英文段落。</p>
+          <textarea id="rawQuestions" placeholder="支援多種格式直接貼上，例如：
+1. Because of the heavy rain, the outdoor concert was _____ until next Sunday.
+(A) canceled  (B) invited  (C) borrowed  (D) repaired
+
+或是：
+achieve 達成
+beneficial 有益的
+cancel 取消"></textarea>
         </div>
+
         <div>
-          <label for="splitSizeSelect">超過上限時自動拆分成小單元</label>
-          <div class="split-control">
-            <span>每單元上限：</span>
-            <select id="splitSizeSelect">
-              <option value="0">不拆分（保留單一單元）</option>
-              <option value="15" selected>15 字自動拆分</option>
-              <option value="20">20 字自動拆分</option>
-            </select>
-          </div>
+          <label for="rawAnswers">貼上解答（選填，若有附解答可自動還原例句）</label>
+          <p class="hint-text">支援 <code>1.A 2.B</code>、<code>1.(A) 2.(B)</code>、<code>答案：A B</code> 或橫式表格貼上。系統會自動將正解單字填回空格。</p>
+          <textarea id="rawAnswers" placeholder="例如：
+1. A
+2. B
+（若未貼解答，系統會自動擷取選項或內文中的重點單字）"></textarea>
         </div>
       </div>
 
-      <div style="margin-top: 14px;">
-        <label for="rawExamInput">考卷或單字原始文字</label>
-        <textarea id="rawExamInput" class="exam-input" placeholder="範例：
-第 1 頁 / 共 4 頁
-1. The manager decided to ______ the project because of budget limits.
-(A) abandon (B) celebrate (C) borrow (D) decorate
-2. Good sleep can ______ your memory and health.
-(A) confuse (B) improve (C) complain (D) destroy
-解答：1. A  2. B"></textarea>
+      <div class="btn-group">
+        <button type="button" class="btn-primary" id="btnExtract">⚡ 智慧擷取單字與還原例句</button>
+        <button type="button" class="btn-outline" id="btnClearInput">🗑️ 清空輸入框</button>
       </div>
 
-      <div class="action-row">
-        <button type="button" id="extractBtn" class="btn-primary">🔍 智慧擷取單字與還原例句</button>
-        <button type="button" id="autoFillBtn" class="btn-accent">✨ 一鍵自動補齊中文與例句</button>
-        <button type="button" id="sampleExamBtn" class="btn-secondary">📄 填入示範考卷</button>
-        <button type="button" id="clearInputBtn" class="btn-secondary">🧹 清空輸入</button>
-      </div>
-
-      <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+      <div id="extractStatusBox" class="extract-status" role="status" aria-live="polite"></div>
     </section>
 
-    <section class="card">
-      <h2>✏️ 步驟二：確認與微調單字列表（共 <span id="wordCountLabel">0</span> 字）</h2>
-      <p class="hint">可直接修改單字、繁體中文解釋或英文例句；完成後可一鍵直送學生練習、產生分享連結，或儲存至本機題庫。</p>
-
-      <div class="action-row">
-        <button type="button" id="addRowBtn" class="btn-secondary">➕ 新增一筆單字</button>
-        <button type="button" id="saveAndLaunchBtn" class="btn-primary">🚀 直接開始練習</button>
-        <button type="button" id="saveUnitBtn" class="btn-secondary">💾 儲存至本機題庫</button>
-        <button type="button" id="exportJsonBtn" class="btn-secondary">📤 匯出 JSON</button>
-        <label class="btn-secondary btn-link" for="importJsonFile" style="cursor:pointer;">
-          📥 匯入 JSON
-          <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;" />
-        </label>
+    <!-- 步驟二：單字表編輯與自動補齊 -->
+    <section class="card" id="editorSection" aria-labelledby="sec2Title">
+      <div class="card-header">
+        <h2 class="card-title" id="sec2Title"><span class="step-badge">步驟 2</span>編輯單字與一鍵自動補齊</h2>
+        <span id="wordCountBadge" style="font-weight:800; color:var(--primary);">目前共 0 個單字</span>
       </div>
 
-      <div id="shareSection" class="share-box" style="display:none;">
-        <label for="shareUrlBox">🔗 專屬練習連結（已壓縮，適合傳送至 LINE 或 Google Classroom）</label>
-        <div class="share-url-row">
-          <input type="text" id="shareUrlBox" readonly aria-label="專屬練習連結" />
-          <button type="button" id="copyShareBtn" class="btn-accent">📋 一鍵複製連結</button>
+      <div class="grid-2">
+        <div>
+          <label for="unitTitleInput">單元名稱（將作為存檔與分享標題）</label>
+          <input type="text" id="unitTitleInput" placeholder="例如：113統測精選-字彙第1回" value="高職核心單字-第1單元" />
         </div>
-        <p class="hint" id="shareHint" style="margin-bottom:0;">若裝置未自動複製，網址已反白，請長按或按 Ctrl+C / Cmd+C 複製。</p>
+        <div class="split-setting">
+          <label for="splitSizeSelect" style="margin:0;">單字過多自動拆分：</label>
+          <select id="splitSizeSelect">
+            <option value="0">不拆分（全部放同一單元）</option>
+            <option value="15" selected>每 15 字自動拆成小單元</option>
+            <option value="20">每 20 字自動拆成小單元</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" class="btn-warn" id="btnAutoFill">✨ 一鍵自動補齊中文與例句</button>
+        <button type="button" class="btn-outline" id="btnAddRow">➕ 手動新增一列單字</button>
+      </div>
+
+      <div class="progress-box" id="autoFillProgress" role="status" aria-live="polite">
+        <div id="progressText">準備查詢線上字典與翻譯...</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
       </div>
 
       <div class="table-wrap">
-        <table>
+        <table class="word-table" aria-label="單字編輯清單">
           <thead>
             <tr>
-              <th style="width:54px;">#</th>
-              <th style="width:20%;">英文單字</th>
-              <th style="width:28%;">繁體中文解釋</th>
-              <th>英文例句</th>
-              <th style="width:84px;">刪除</th>
+              <th style="width: 22%;">英文單字</th>
+              <th style="width: 26%;">繁體中文解釋（含詞性）</th>
+              <th style="width: 42%;">英文例句（簡短清晰）</th>
+              <th style="width: 10%;">操作</th>
             </tr>
           </thead>
-          <tbody id="wordsTableBody"></tbody>
+          <tbody id="wordTableBody">
+            <!-- 動態產生 -->
+          </tbody>
         </table>
       </div>
     </section>
 
-    <section class="card">
-      <h2>📚 本機已儲存單元（共用儲存空間）</h2>
-      <p class="hint">資料儲存在此瀏覽器的 <code>vocab_platform_units_v1</code>，下次開啟 <code>builder.html</code> 或 <code>index.html</code> 自動保留。</p>
-      <div id="savedUnitsList" class="units-list"></div>
+    <!-- 步驟三：儲存、直送練習與分享 -->
+    <section class="card" aria-labelledby="sec3Title">
+      <div class="card-header">
+        <h2 class="card-title" id="sec3Title"><span class="step-badge">步驟 3</span>儲存、派題分享與直接練習</h2>
+      </div>
+
+      <p class="hint-text">點擊下方按鈕會自動將目前編輯的單元存入本機瀏覽器（下次開啟免重匯），並可立即跳轉練習或產生老師派題連結。</p>
+
+      <div class="btn-group">
+        <button type="button" class="btn-accent" id="btnSaveAndPractice">🚀 儲存並直接開始練習</button>
+        <button type="button" class="btn-primary" id="btnSaveAndShare">🔗 儲存並產生專屬練習連結</button>
+        <button type="button" class="btn-outline" id="btnSaveOnly">💾 僅儲存至本機題庫</button>
+        <button type="button" class="btn-outline" id="btnExportJson">📥 匯出 JSON 檔案</button>
+      </div>
+
+      <div class="share-panel" id="sharePanel">
+        <strong style="color:#22543D; display:block; margin-bottom:4px;">✅ 專屬壓縮練習連結已產生（可直接貼至 LINE 或 Google Classroom）：</strong>
+        <span class="hint-text" id="shareUnitNotice"></span>
+        <div class="share-url-row">
+          <input type="text" id="shareUrlInput" readonly aria-label="專屬練習網址" />
+          <button type="button" class="btn-accent" id="btnCopyShareUrl">📋 一鍵複製連結</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 已儲存題庫管理 -->
+    <section class="card" aria-labelledby="sec4Title">
+      <div class="card-header">
+        <h2 class="card-title" id="sec4Title">📚 本機已儲存單元管理（共用題庫）</h2>
+        <div>
+          <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;" />
+          <button type="button" class="btn-outline" id="btnTriggerImport">📤 匯入 JSON 檔</button>
+        </div>
+      </div>
+      <div id="savedUnitsContainer" class="unit-list">
+        <!-- 動態顯示已儲存單元 -->
+      </div>
     </section>
   </main>
 
-  <script>
-    const STORAGE_KEY = "vocab_platform_units_v1";
+  <div class="toast" id="toastBox" role="alert" aria-live="assertive"></div>
 
-    const STOPWORDS = new Set([
-      "the", "and", "for", "are", "but", "not", "you", "all", "can", "had",
-      "her", "was", "one", "our", "out", "day", "get", "has", "him", "his",
-      "how", "man", "new", "now", "old", "see", "two", "way", "who", "boy",
-      "did", "its", "let", "put", "say", "she", "too", "use", "with", "have",
-      "this", "will", "your", "from", "they", "been", "have", "were", "said",
-      "each", "which", "their", "time", "if", "up", "about", "into", "than",
-      "them", "some", "could", "other", "then", "there", "these", "so", "when",
-      "who", "oil", "no", "make", "like", "just", "over", "such", "take",
-      "only", "year", "come", "show", "every", "good", "me", "give", "under",
-      "name", "very", "through", "just", "form", "sentence", "great", "think",
-      "help", "low", "line", "differ", "turn", "cause", "much", "mean",
-      "before", "move", "right", "same", "tell", "does", "set", "three",
-      "want", "air", "well", "also", "play", "small", "end", "home", "read",
-      "hand", "port", "large", "spell", "add", "even", "land", "here", "must",
-      "big", "high", "such", "follow", "act", "why", "ask", "men", "change",
-      "went", "light", "kind", "off", "need", "house", "picture", "try", "us",
-      "again", "animal", "point", "mother", "world", "near", "build", "self",
-      "earth", "father", "head", "stand", "own", "page", "should", "country",
-      "found", "answer", "school", "grow", "study", "still", "learn", "plant",
-      "cover", "food", "sun", "four", "between", "state", "keep", "eye",
-      "never", "last", "let", "thought", "city", "tree", "cross", "farm
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "vocab_platform_units_v1";
+
+      // 常見基礎虛詞與停用詞黑名單（僅用於從文章或未附解答選項中過濾基礎介系詞/代名詞）
+      const STOP_WORDS = new Set([
+        "a", "an", "the", "and", "or", "but", "if", "because", "as", "until", "while",
+        "of", "at", "by", "for", "with", "about", "against", "between", "into", "through",
+        "during", "before", "after", "above", "below", "to", "from", "up", "down", "in",
+        "out", "on", "off", "over", "under", "again", "further", "then", "once", "here",
+        "there", "when", "where", "why", "how", "all", "any", "both", "each", "few", "more",
+        "most", "other", "some", "such", "no", "nor", "not", "only", "own", "same", "so",
+        "than", "too", "very", "can", "will", "just", "should", "now", "is", "am", "are",
+        "was", "were", "be", "been", "being", "have", "has", "had", "having", "do", "does",
+        "did", "doing", "would", "could", "ought", "i", "me", "my", "myself", "we", "our",
+        "ours", "you", "your", "yours", "he", "him", "his", "she", "her", "hers", "it",
+        "its", "they", "them", "their", "what", "which", "who", "whom", "this", "that",
+        "these", "those", "also", "many", "much", "well", "back", "even", "still"
+      ]);
+
+      const POS_MAP = {
+        noun: "n.",
+        verb: "v.",
+        adjective: "adj.",
+        adverb: "adv.",
+        preposition: "prep.",
+        conjunction: "conj.",
+        pronoun: "pron.",
+        interjection: "interj."
+      };
+
+      let currentWords = [
+        { word: "achieve", meaning: "v. 達成；實現", example: "She worked hard to achieve her goal." },
+        { word: "beneficial", meaning: "adj. 有益的；有利的", example: "Regular exercise is beneficial to your health." },
+        { word: "cancel", meaning: "v. 取消", example: "They had to cancel the game because of rain." }
+      ];
+
+      const rawQuestionsEl = document.getElementById("rawQuestions");
+      const rawAnswersEl = document.getElementById("rawAnswers");
+      const unitTitleInput = document.getElementById("unitTitleInput");
+      const splitSizeSelect = document.getElementById("splitSizeSelect");
+      const wordTableBody = document.getElementById("wordTableBody");
+      const wordCountBadge = document.getElementById("wordCountBadge");
+      const extractStatusBox = document.getElementById("extractStatusBox");
+      const autoFillProgress = document.getElementById("autoFillProgress");
+      const progressText = document.getElementById("progressText");
+      const progressBarFill = document.getElementById("progressBarFill");
+      const sharePanel = document.getElementById("sharePanel");
+      const shareUrlInput = document.getElementById("shareUrlInput");
+      const shareUnitNotice = document.getElementById("shareUnitNotice");
+      const savedUnitsContainer = document.getElementById("savedUnitsContainer");
+      const toastBox = document.getElementById("toastBox");
+
+      let toastTimer = null;
+      function showToast(msg, duration = 3400) {
+        toastBox.textContent = msg;
+        toastBox.style.display = "block";
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          boxHide();
+        }, duration);
+      }
+      function boxHide() {
+        toastBox.style.display = "none";
+      }
+
+      // ================= LZW + Base64url 輕量無損壓縮演算法 =================
+      function lzwCompressToBase64Url(str) {
+        const utf8Bytes = new TextEncoder().encode(str);
+        let dict = new Map();
+        let data = [];
+        let currChar;
+        let phrase = String.fromCharCode(utf8Bytes[0]);
+        let code = 256;
+
+        for (let i = 1; i < utf8Bytes.length; i++) {
+          currChar = String.fromCharCode(utf8Bytes[i]);
+          if (dict.has(phrase + currChar)) {
+            phrase += currChar;
+          } else {
+            data.push(phrase.length > 1 ? dict.get(phrase) : phrase.charCodeAt(0));
+            dict.set(phrase + currChar, code);
+            code++;
+            phrase = currChar;
+          }
+        }
+        if (utf8Bytes.length > 0) {
+          data.push(phrase.length > 1 ? dict.get(phrase) : phrase.charCodeAt(0));
+        }
+
+        const byteBuffer = new Uint8Array(data.length * 2);
+        for (let i = 0; i < data.length; i++) {
+          byteBuffer[i * 2] = (data[i] >> 8) & 0xff;
+          byteBuffer[i * 2 + 1] = data[i] & 0xff;
+        }
+        let binary = "";
+        for (let i = 0; i < byteBuffer.length; i++) {
+          binary += String.fromCharCode(byteBuffer[i]);
+        }
+        return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function buildShareUrl(unitObj) {
+        const compactPayload = {
+          t: unitObj.title,
+          w: unitObj.words.map((item) => [item.word, item.meaning, item.example])
+        };
+        const jsonStr = JSON.stringify(compactPayload);
+        const compressed = lzwCompressToBase64Url(jsonStr);
+        const baseUrl = new URL("index.html", window.location.href).href.split("#")[0].split("?")[0];
+        return `${baseUrl}#d=${compressed}`;
+      }
+
+      // ================= LocalStorage 讀寫管理 =================
+      function loadUnitsFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveUnitsToStorage(units) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(units));
+        renderSavedUnits();
+      }
+
+      function generateId() {
+        return "u_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+      }
+
+      // ================= 表格渲染與同步 =================
+      function syncWordsFromTable() {
+        const rows = wordTableBody.querySelectorAll("tr");
+        const updated = [];
+        rows.forEach((tr) => {
+          const w = tr.querySelector(".inp-word").value.trim();
+          const m = tr.querySelector(".inp-meaning").value.trim();
+          const ex = tr.querySelector(".inp-example").value.trim();
+          if (w) {
+            updated.push({ word: w, meaning: m, example: ex });
+          }
+        });
+        currentWords = updated;
+        wordCountBadge.textContent = `目前共 ${currentWords.length} 個單字`;
+      }
+
+      function renderWordTable() {
+        wordTableBody.innerHTML = "";
+        currentWords.forEach((item, idx) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td data-label="英文單字">
+              <input type="text" class="inp-word" value="${escapeHtml(item.word)}" placeholder="英文單字" aria-label="第 ${idx + 1} 題英文單字" />
+            </td>
+            <td data-label="繁體中文解釋">
+              <input type="text" class="inp-meaning" value="${escapeHtml(item.meaning)}" placeholder="例：v. 達成" aria-label="第 ${idx + 1} 題中文解釋" />
+            </td>
+            <td data-label="英文例句">
+              <input type="text" class="inp-example" value="${escapeHtml(item.example)}" placeholder="簡短英文例句" aria-label="第 ${idx + 1} 題英文例句" />
+            </td>
+            <td data-label="操作">
+              <button type="button" class="btn-danger-sm btn-del-row" data-idx="${idx}" aria-label="刪除第 ${idx + 1} 題">🗑️ 刪除</button>
+            </td>
+          `;
+          wordTableBody.appendChild(tr);
+        });
+
+        wordTableBody.querySelectorAll("input").forEach((inp) => {
+          inp.addEventListener("change", syncWordsFromTable);
+        });
+
+        wordTableBody.querySelectorAll(".btn-del-row").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            syncWordsFromTable();
+            const index = Number(e.currentTarget.getAttribute("data-idx"));
+            currentWords.splice(index, 1);
+            renderWordTable();
+          });
+        });
+
+        wordCountBadge.textContent = `目前共 ${currentWords.length} 個單字`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // ================= 全方位多格式考卷智慧擷取引擎 =================
+      function normalizeText(raw) {
+        return String(raw || "")
+          // 將全形括號與全形標點轉半形，方便統一匹配
+          .replace(/（/g, "(")
+          .replace(/）/g, ")")
+          .replace(/．/g, ".")
+          .replace(/：/g, ":")
+          .replace(/ /g, " ");
+      }
+
+      function parseAnswerKey(ansText) {
+        const numberedMap = {};
+        const sequentialList = [];
+        const norm = normalizeText(ansText).trim();
+        if (!norm) return { numberedMap, sequentialList };
+
+        // 1. 匹配帶題號的答案：1.A / 1.(A) / 1: A / (1) A / 1 A
+        const numberedRegex = /(?:^|[\s,;|])\(?\s*(\d{1,3})\s*\)?\s*[\.\):、\-]?\s*\(?\s*([A-Da-d])\s*\)?(?=$|[\s,;|])/g;
+        let m;
+        while ((m = numberedRegex.exec(norm)) !== null) {
+          const num = Number(m[1]);
+          const ans = m[2].toUpperCase();
+          numberedMap[num] = ans;
+          sequentialList.push(ans);
+        }
+
+        // 2. 若未抓到題號格式，擷取所有獨立的 A/B/C/D 字母（支援 "答案：A B C D" 或表格貼上）
+        if (sequentialList.length === 0) {
+          const cleaned = norm.replace(/答案|解答|標準答案|[:：]/g, " ");
+          const tokens = cleaned.match(/\b[A-Da-d]\b/g);
+          if (tokens) {
+            tokens.forEach((t, idx) => {
+              const up = t.toUpperCase();
+              numberedMap[idx + 1] = up;
+              sequentialList.push(up);
+            });
+          } else {
+            // 支援連寫字串如 "ABCDABCD"
+            const compactLetters = cleaned.replace(/[^A-Da-d]/g, "");
+            for (let i = 0; i < compactLetters.length; i++) {
+              const up = compactLetters[i].toUpperCase();
+              numberedMap[i + 1] = up;
+              sequentialList.push(up);
+            }
+          }
+        }
+
+        return { numberedMap, sequentialList };
+      }
+
+      function cleanBlankSentence(stem, answerWord) {
+        // 去除開頭題號
+        let s = stem.replace(/^\s*\(?\d{1,3}\)?[\.\、\)\s]+/, "").trim();
+        // 替換底線、括號空格、全形底線為正確單字
+        const blankPattern = /_{2,}|\(\s*\)|\[\s*\]|＿{2,}|—{2,}/g;
+        if (blankPattern.test(s)) {
+          s = s.replace(blankPattern, answerWord);
+        }
+        return s.replace(/\s+/g, " ").trim();
+      }
+
+      function smartExtractFromText() {
+        const rawQ = rawQuestionsEl.value;
+        if (!rawQ || !rawQ.trim()) {
+          extractStatusBox.className = "extract-status err";
+          extractStatusBox.textContent = "⚠️ 請先在左側輸入框貼上考題、單字表或英文文字！";
+          extractStatusBox.style.display = "block";
+          showToast("⚠️ 請先貼上考題或單字文字！");
+          return;
+        }
+
+        const normQ = normalizeText(rawQ);
+        const { numberedMap, sequentialList } = parseAnswerKey(rawAnswersEl.value);
+
+        // 過濾純頁首頁尾雜訊行
+        const lines = normQ
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter((l) => {
+            if (!l) return false;
+            if (/^(第\s*\d+\s*頁|共\s*\d+\s*頁|Page\s*\d+|\d+\s*學年度|統一入學測驗|英文科試題|一、選擇題|選擇題)/i.test(l)) {
+              return false;
+            }
+            return true;
+          });
+
+        const cleanedText = lines.join("\n");
+        const extracted = [];
+        const seenWords = new Set();
+
+        function addWordItem(word, meaning = "", example = "") {
+          const cleanW = word.replace(/^[^A-Za-z]+|[^A-Za-z\-']+$/g, "").trim();
+          const low = cleanW.toLowerCase();
+          if (cleanW.length < 2 || STOP_WORDS.has(low) || seenWords.has(low)) return;
+          seenWords.add(low);
+          extracted.push({
+            word: cleanW,
+            meaning: meaning.trim(),
+            example: example.trim()
+          });
+        }
+
+        // 策略一：偵測選擇題區塊（支援 "(A) word" 或 "A. word" 或 "A) word"）
+        // 找出所有選項標記的位置，將文本切分為題組
+        const optionTokenRegex = /(?:^|[\s\n])(?:\(([A-Da-d])\)|([A-Da-d])[\.\)])\s*([A-Za-z][A-Za-z\-'\s]{0,35}?)(?=(?:[\s\n]+(?:\([A-Da-d]\)|[A-Da-d][\.\)]))|$|\n)/g;
+
+        // 依題號切分或依選項群組切分
+        const blocks = cleanedText.split(/(?=(?:^|\n)\s*\(?\d{1,3}\)?[\.\、\)\s]+(?=[A-Za-z_"“]))/);
+        let mcqFoundCount = 0;
+
+        blocks.forEach((block, blockIdx) => {
+          // 擷取此區塊內的所有選項
+          const options = {};
+          let firstOptPos = -1;
+          let m;
+          optionTokenRegex.lastIndex = 0;
+
+          while ((m = optionTokenRegex.exec(block)) !== null) {
+            if (firstOptPos === -1) firstOptPos = m.index;
+            const letter = (m[1] || m[2]).toUpperCase();
+            // 擷取選項的第一個主要英文單字或片語（過濾掉後方可能附帶的中文翻譯）
+            const rawOptVal = m[3].trim();
+            const engMatch = rawOptVal.match(/^([A-Za-z][A-Za-z\-']*(?:\s+[A-Za-z][A-Za-z\-']*){0,2})/);
+            if (engMatch && !options[letter]) {
+              options[letter] = engMatch[1].trim();
+            }
+          }
+
+          const optKeys = Object.keys(options);
+          if (optKeys.length >= 2) {
+            mcqFoundCount++;
+            // 嘗試取得此題題號
+            const numMatch = block.match(/^\s*\(?(\d{1,3})\)?[\.\、\)\s]+/);
+            const qNum = numMatch ? Number(numMatch[1]) : null;
+            const stem = firstOptPos > 0 ? block.slice(0, firstOptPos).trim() : "";
+
+            // 優先用題號對應答案，若無題號則依序對應 sequentialList
+            const correctLetter = (qNum !== null && numberedMap[qNum])
+              ? numberedMap[qNum]
+              : sequentialList[mcqFoundCount - 1];
+
+            if (correctLetter && options[correctLetter]) {
+              const ansWord = options[correctLetter];
+              const fullSentence = stem ? cleanBlankSentence(stem, ansWord) : "";
+              addWordItem(ansWord, "", fullSentence);
+            } else {
+              // 未提供解答時，將四個選項的單字全數納入供老師勾選編輯
+              optKeys.forEach((k) => {
+                addWordItem(options[k], "", "");
+              });
+            }
+          }
+        });
+
+        // 策略二：若非選擇題格式，嘗試解析「單字表」或「純英文單字 / 文章」
+        let modeDescription = "";
+        if (mcqFoundCount > 0) {
+          modeDescription = `偵測到 ${mcqFoundCount} 題選擇題` +
+            (Object.keys(numberedMap).length > 0 ? "（已自動套用解答並還原完整例句）" : "（未貼解答，已自動擷取選項中的單字）");
+        } else {
+          lines.forEach((line) => {
+            // 匹配格式如：1. achieve (v.) 達成  或  achieve 達成  或  achieve - 達成
+            const vocabLineMatch = line.match(
+              /^(?:\(?\d+\)?[\.\、\)\s]*)?([A-Za-z][A-Za-z\-']{1,})(?:\s*[\(\[\{]?[a-z]{1,4}\.[\)\]\}]?)?\s*[\-\:：\/]?\s*([\u4e00-\u9fa5].*)?$/
+            );
+            if (vocabLineMatch) {
+              addWordItem(vocabLineMatch[1], vocabLineMatch[2] || "", "");
+            } else {
+              // 從句子或段落中擷取所有長度 >= 3 的英文單字
+              const words = line.match(/\b[A-Za-z][A-Za-z\-']{2,}\b/g) || [];
+              words.forEach((w) => addWordItem(w, "", ""));
+            }
+          });
+          modeDescription = "已從單字清單／文章內容智慧擷取核心英文單字";
+        }
+
+        if (extracted.length === 0) {
+          extractStatusBox.className = "extract-status err";
+          extractStatusBox.textContent = "⚠️ 無法從貼上的文字中辨識出英文單字，請確認內容包含英文字母。";
+          extractStatusBox.style.display = "block";
+          showToast("⚠️ 未偵測到有效英文單字，請確認貼上內容。");
+          return;
+        }
+
+        currentWords = extracted;
+        renderWordTable();
+
+        extractStatusBox.className = "extract-status ok";
+        extractStatusBox.textContent = `✅ 成功擷取 ${extracted.length} 個單字！${modeDescription}。請於下方確認或點擊「✨ 一鍵自動補齊中文與例句」。`;
+        extractStatusBox.style.display = "block";
+
+        showToast(`✅ 成功擷取 ${extracted.length} 個單字！`);
+        document.getElementById("editorSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      // ================= 免費線上字典＋自動翻譯一鍵補齊 =================
+      function sleep(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      async function fetchWithRetry(url, retries = 2) {
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          try {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 7000);
+            const res = await fetch(url, { signal: controller.signal });
+            clearTimeout(timeoutId);
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return await res.json();
+          } catch (err) {
+            if (attempt === retries) throw err;
+            await sleep(450 * (attempt + 1));
+          }
+        }
+      }
+
+      async function lookupWordData(word) {
+        let posAbbr = "";
+        let fetchedExample = "";
+
+        try {
+          const dictData = await fetchWithRetry(
+            `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word.toLowerCase())}`,
+            1
+          );
+          if (Array.isArray(dictData) && dictData[0]?.meanings?.length > 0) {
+            const meanings = dictData[0].meanings;
+            const firstPos = meanings[0].partOfSpeech || "";
+            posAbbr = POS_MAP[firstPos.toLowerCase()] || "";
+
+            outer: for (const m of meanings) {
+              for (const def of m.definitions || []) {
+                if (def.example && def.example.length <= 95) {
+                  fetchedExample = def.example.trim();
+                  if (!posAbbr && m.partOfSpeech) {
+                    posAbbr = POS_MAP[m.partOfSpeech.toLowerCase()] || "";
+                  }
+                  break outer;
+                }
+              }
+            }
+            if (!fetchedExample) {
+              for (const m of meanings) {
+                for (const def of m.definitions || []) {
+                  if (def.example) {
+                    fetchedExample = def.example.trim();
+                    break;
+                  }
+                }
+                if (fetchedExample) break;
+              }
+            }
+          }
+        } catch (_) {}
+
+        let zhMeaning = "";
+        try {
+          const transData = await fetchWithRetry(
+            `https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=en|zh-TW`,
+            1
+          );
+          const rawTranslated = transData?.responseData?.translatedText || "";
+          if (rawTranslated && rawTranslated.toLowerCase() !== word.toLowerCase()) {
+            zhMeaning = rawTranslated.replace(/[。\.]+$/g, "").trim();
+          }
+        } catch (_) {}
+
+        const formattedMeaning = zhMeaning
+          ? (posAbbr ? `${posAbbr} ${zhMeaning}` : zhMeaning)
+          : "";
+
+        if (!fetchedExample) {
+          fetchedExample = `Please learn how to use the word "${word}" in a sentence.`;
+        }
+
+        return {
+          meaning: formattedMeaning,
+          example: fetchedExample
+        };
+      }
+
+      async function handleAutoFillAll() {
+        syncWordsFromTable();
+        if (currentWords.length === 0) {
+          showToast("⚠️ 目前沒有可補齊的單字，請先擷取或新增單字。");
+          return;
+        }
+
+        const btnAutoFill = document.getElementById("btnAutoFill");
+        btnAutoFill.disabled = true;
+        autoFillProgress.style.display = "block";
+
+        let updatedCount = 0;
+        for (let i = 0; i < currentWords.length; i++) {
+          const item = currentWords[i];
+          const pct = Math.round(((i + 1) / currentWords.length) * 100);
+          progressText.textContent = `正在查詢 (${i + 1}/${currentWords.length})：${item.word} ...`;
+          progressBarFill.style.width = `${pct}%`;
+
+          if (!item.meaning || !item.example) {
+            const info = await lookupWordData(item.word);
+            if (!item.meaning && info.meaning) {
+              item.meaning = info.meaning;
+            }
+            if (!item.example && info.example) {
+              item.example = info.example;
+            }
+            updatedCount++;
+            await sleep(250);
+          }
+        }
+
+        renderWordTable();
+        btnAutoFill.disabled = false;
+        progressText.textContent = `✅ 完成！已自動補齊 ${updatedCount} 個單字的中文與例句。`;
+        showToast(`✨ 自動補齊完成（共處理 ${updatedCount} 筆）！`);
+      }
+
+      // ================= 單元建構與自動拆分 =================
+      function buildUnitsFromEditor() {
+        syncWordsFromTable();
+        const validWords = currentWords.filter((w) => w.word && w.meaning);
+        if (validWords.length === 0) {
+          showToast("⚠️ 請至少填寫 1 個包含「英文單字」與「中文解釋」的項目！");
+          return null;
+        }
+
+        const baseTitle = unitTitleInput.value.trim() || "未命名單字單元";
+        const splitSize = Number(splitSizeSelect.value);
+        const nowStr = new Date().toISOString();
+
+        if (splitSize > 0 && validWords.length > splitSize) {
+          const chunks = [];
+          for (let i = 0; i < validWords.length; i += splitSize) {
+            const partIdx = Math.floor(i / splitSize) + 1;
+            chunks.push({
+              id: generateId() + "_" + partIdx,
+              title: `${baseTitle}-${partIdx}`,
+              createdAt: nowStr,
+              words: validWords.slice(i, i + splitSize).map((w) => ({
+                word: w.word,
+                meaning: w.meaning,
+                example: w.example || `This is an example for ${w.word}.`
+              }))
+            });
+          }
+          return chunks;
+        }
+
+        return [
+          {
+            id: generateId(),
+            title: baseTitle,
+            createdAt: nowStr,
+            words: validWords.map((w) => ({
+              word: w.word,
+              meaning: w.meaning,
+              example: w.example || `This is an example for ${w.word}.`
+            }))
+          }
+        ];
+      }
+
+      function persistNewUnits(newUnits) {
+        const existing = loadUnitsFromStorage();
+        newUnits.forEach((nu) => {
+          const sameIdx = existing.findIndex((eu) => eu.title === nu.title);
+          if (sameIdx !== -1) {
+            nu.id = existing[sameIdx].id;
+            existing[sameIdx] = nu;
+          } else {
+            existing.unshift(nu);
+          }
+        });
+        saveUnitsToStorage(existing);
+        return newUnits[0];
+      }
+
+      // ================= 已儲存單元列表與 JSON 匯入匯出 =================
+      function renderSavedUnits() {
+        const units = loadUnitsFromStorage();
+        savedUnitsContainer.innerHTML = "";
+
+        if (units.length === 0) {
+          savedUnitsContainer.innerHTML = `<p class="hint-text">目前本機尚未儲存任何單元。完成上方步驟 2 後點擊儲存即可出現在此處。</p>`;
+          return;
+        }
+
+        units.forEach((u) => {
+          const div = document.createElement("div");
+          div.className = "unit-item";
+          const dateLabel = u.createdAt ? new Date(u.createdAt).toLocaleDateString("zh-TW") : "";
+          div.innerHTML = `
+            <div>
+              <strong style="font-size:1.1em; color:#1A365D;">${escapeHtml(u.title)}</strong>
+              <div class="unit-meta">單字數：${u.words.length} 字｜建立於 ${dateLabel}</div>
+            </div>
+            <div class="btn-group" style="margin-top:0;">
+              <a href="index.html?unitId=${encodeURIComponent(u.id)}" class="btn btn-accent" style="flex:1;">🚀 練習</a>
+              <button type="button" class="btn-outline btn-load-unit" data-id="${u.id}">✏️ 載入編輯</button>
+              <button type="button" class="btn-outline btn-share-unit" data-id="${u.id}">🔗 連結</button>
+              <button type="button" class="btn-danger-sm btn-del-unit" data-id="${u.id}">🗑️</button>
+            </div>
+          `;
+          savedUnitsContainer.appendChild(div);
+        });
+
+        savedUnitsContainer.querySelectorAll(".btn-load-unit").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const id = e.currentTarget.getAttribute("data-id");
+            const target = loadUnitsFromStorage().find((x) => x.id === id);
+            if (target) {
+              unitTitleInput.value = target.title;
+              currentWords = JSON.parse(JSON.stringify(target.words));
+              renderWordTable();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              showToast(`📂 已載入單元「${target.title}」至編輯區`);
+            }
+          });
+        });
+
+        savedUnitsContainer.querySelectorAll(".btn-share-unit").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const id = e.currentTarget.getAttribute("data-id");
+            const target = loadUnitsFromStorage().find((x) => x.id === id);
+            if (target) {
+              displayShareUrl(target);
+            }
+          });
+        });
+
+        savedUnitsContainer.querySelectorAll(".btn-del-unit").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const id = e.currentTarget.getAttribute("data-id");
+            const filtered = loadUnitsFromStorage().filter((x) => x.id !== id);
+            saveUnitsToStorage(filtered);
+            showToast("🗑️ 已從本機題庫移除該單元");
+          });
+        });
+      }
+
+      function displayShareUrl(unitObj) {
+        const url = buildShareUrl(unitObj);
+        shareUrlInput.value = url;
+        shareUnitNotice.textContent = `單元名稱：「${unitObj.title}」（共 ${unitObj.words.length} 字）`;
+        sharePanel.style.display = "block";
+        sharePanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function downloadUnitJson(unitObj) {
+        const payload = {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          unit: unitObj
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const safeFilename = unitObj.title.replace(/[\\/:*?"<>|]/g, "_") + ".json";
+        a.href = url;
+        a.download = safeFilename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`📥 已下載檔案：${safeFilename}`);
+      }
+
+      // ================= 事件綁定 =================
+      document.getElementById("btnToggleFont").addEventListener("click", function () {
+        document.body.classList.toggle("large-text");
+        const isLarge = document.body.classList.contains("large-text");
+        this.textContent = isLarge ? "🔍 字體：特大" : "🔍 字體：標準";
+      });
+
+      document.getElementById("btnLoadSample").addEventListener("click", () => {
+        unitTitleInput.value = "113統測精選-字彙1";
+        rawQuestionsEl.value = `1. Because of the heavy rain, the outdoor concert was _____ until next Sunday.
+(A) canceled  (B) invited  (C) borrowed  (D) repaired
+
+2. Regular exercise is _____ to both physical and mental health.
+(A) harmful  (B) beneficial  (C) careless  (D) noisy
+
+3. To _____ the environment, we should bring our own shopping bags.
+(A) pollute  (B) waste  (C) protect  (D) ignore
+
+4. The teacher encouraged students to _____ their opinions in class.
+(A) express  (B) hide  (C) refuse  (D) forget
+
+5. It takes a lot of _____ to learn a new language well.
+(A) danger  (B) patience  (C) excuse  (D) traffic`;
+
+        rawAnswersEl.value = `1. A
+2. B
+3. C
+4. A
+5. B`;
+        showToast("📋 已載入範例考題與解答，請點擊「智慧擷取單字與還原例句」");
+      });
+
+      document.getElementById("btnClearInput").addEventListener("click", () => {
+        rawQuestionsEl.value = "";
+        rawAnswersEl.value = "";
+        extractStatusBox.style.display = "none";
+      });
+
+      document.getElementById("btnExtract").addEventListener("click", smartExtractFromText);
+      document.getElementById("
